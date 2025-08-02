@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login | ShopEase</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: #f4f4f4;
+    }
+
+    /* Hide scrollbar */
+    ::-webkit-scrollbar { display: none; }
+    html { scrollbar-width: none; }
+
+    /* LOGIN PAGE */
+    #loginPage {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to right, #4e54c8, #8f94fb);
+    }
+
+    .login-box {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    .login-box h2 {
+      margin-bottom: 20px;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #aaa;
+      border-radius: 5px;
+    }
+
+    .login-box button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to right, #222, #444);
+      color: #fff;
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    header h1 {
+      font-size: 24px;
+    }
+
+    #toggleSidebar {
+      background: #ff9800;
+      border: none;
+      color: white;
+      padding: 10px 15px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    /* SIDEBAR */
+    #sidebar {
+      position: fixed;
+      left: -250px;
+      top: 0;
+      width: 250px;
+      height: 100%;
+      background: #333;
+      color: white;
+      padding: 20px;
+      transition: 0.4s ease;
+      z-index: 998;
+    }
+
+    #sidebar.active {
+      left: 0;
+    }
+
+    #sidebar button {
+      background: crimson;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+
+    #sidebar ul {
+      list-style: none;
+    }
+
+    #sidebar ul li {
+      margin: 20px 0;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      background: url('https://www.xero.com/content/dam/xero/pilot-images/guides/ecommerce/online-shop-hero.1647998526029.png') center/cover no-repeat;
+      color: rgb(0, 0, 0);
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .hero h2 {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 20px;
+    }
+
+    /* PRODUCT SECTION */
+    .products {
+      padding: 60px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .card h4 {
+      margin-top: 10px;
+      font-size: 18px;
+    }
+
+    .card p {
+      font-size: 15px;
+      margin: 8px 0;
+    }
+
+    .card button {
+      background: #ff9800;
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* CONTACT SECTION */
+    .contact {
+      padding: 60px 20px;
+      background: #eee;
+    }
+
+    .contact h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .contact form {
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .contact input, .contact textarea {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border: 1px solid #aaa;
+      border-radius: 5px;
+    }
+
+    .contact button {
+      background: #333;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #222;
+      color: #ccc;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Hide website content initially */
+    #mainContent {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div id="loginPage">
+    <div class="login-box">
+      <h2>Login to ShopEase</h2>
+      <input type="text" id="username" placeholder="Username" />
+      <input type="password" id="password" placeholder="Password" />
+      <button onclick="login()">Login</button>
+    </div>
+  </div>
+
+  <!-- MAIN WEBSITE CONTENT -->
+  <div id="mainContent">
+    <!-- SIDEBAR -->
+    <div id="sidebar">
+      <button onclick="toggleSidebar()">Close</button>
+      <ul>
+        <li><a href="#hero" style="color:white;">Home</a></li>
+        <li><a href="#products" style="color:white;">Products</a></li>
+        <li><a href="#contact" style="color:white;">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+      <h1>ShopEase</h1>
+      <button id="toggleSidebar" onclick="toggleSidebar()">☰ Menu</button>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <h2>Welcome to ShopEase</h2>
+      <p>Your one-stop shop for everything!</p>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section class="products" id="products">
+      <div class="card">
+        <img src="https://c.ndtvimg.com/2021-11/t12tt6vo_menswatches3_625x300_26_November_21.jpg" />
+        <h4>Stylish Watch</h4>
+        <p>₹1,499</p>
+        <button>Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTw5P9AcM5Ig5-T0pE8fH8J4fgO6FLABJtetg&s" />
+        <h4>Trendy Shoes</h4>
+        <p>₹2,999</p>
+        <button>Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://bluorng.com/cdn/shop/files/IMG_7758.jpg?v=1726314137&width=1445" />
+        <h4>Cool T-Shirt</h4>
+        <p>₹799</p>
+        <button>Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOSAyNT4BKCKBPZjQoS8g5OItqF5-ytA-a5A&s" />
+        <h4>Backpack</h4>
+        <p>₹1,199</p>
+        <button>Add to Cart</button>
+      </div>
+    </section>
+    <section class="products" id="products">
+  <div class="card">
+    <img src="https://www.ku.ac.ae/wp-content/uploads/2023/08/shutterstock_2044180409-min-scaled.jpg" />
+    <h4>Smart Glasses</h4>
+    <p>₹3,499</p>
+    <button>Add to Cart</button>
+  </div>
+  <div class="card">
+    <img src="https://i.rtings.com/assets/pages/9oHHVecp/best-budget-wireless-headphones-20240426-medium.jpg?format=auto" />
+    <h4>Wireless Headphones</h4>
+    <p>₹4,299</p>
+    <button>Add to Cart</button>
+  </div>
+  <div class="card">
+    <img src="https://www.projectsocialt.com/cdn/shop/articles/How-to-Style-a-Hoodie_1200x1200.jpg?v=1650978457" />
+    <h4>Casual Hoodie</h4>
+    <p>₹1,199</p>
+    <button>Add to Cart</button>
+  </div>
+  <div class="card">
+    <img src="https://zaavio.com/cdn/shop/products/men-s-wallet-zaavio-33946716340394.jpg?v=1654171329" />
+    <h4>Leather Wallet</h4>
+    <p>₹899</p>
+    <button>Add to Cart</button>
+  </div>
+</section>
+
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <h2>Contact Us</h2>
+      <form>
+        <input type="text" placeholder="Your Name" required/>
+        <input type="email" placeholder="Your Email" required/>
+        <textarea rows="5" placeholder="Your Message"></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      &copy; 2025 ShopEase | Contact: <a href="mailto:abhishekgurjar316.ag@gmail.com" style="color:#ff9800;">abhishekgurjar316.ag@gmail.com</a>
+    </footer>
+  </div>
+
+  <script>
+    function login() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+      if (user === "Abhishek" && pass === "Ghaziabad") {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+      } else {
+        alert("Invalid credentials!");
+      }
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById("sidebar");
+      sidebar.classList.toggle("active");
+    }
+  </script>
+
+</body>
+</html>
